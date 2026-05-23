@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-sans), sans-serif;
+  --font-serif: var(--font-serif), serif;
+
+  --color-bg: var(--bg);
+  --color-bg-section: var(--bg-section);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-accent: var(--on-accent);
+}
+
+:root {
+  /* Brutalist Dark Slate & Sand-Bronze Theme */
+  --bg: #121210;            /* Basalt Black */
+  --bg-section: #1A1A18;    /* Dark Charcoal Plaster */
+  --accent: #C5A880;        /* Travertine Sand Gold */
+  --accent-hover: #A88D65;  /* Deepened Sand Gold */
+  --ink: #FAF9F6;           /* Raw Alabaster White */
+  --ink-muted: #9C968B;     /* Weathered Slate Grey */
+  --on-accent: #121210;     /* Basalt Black for readability */
+}
+
+/* Base resets & styles */
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom focus ring for accessibility compliance */
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Custom selection styling */
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+/* Entry animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-driven Entry and Exit Animations (Progressive Enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scroll-reveal-enter {
+      from {
+        opacity: 0.1;
+        transform: translateY(30px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    @keyframes scroll-reveal-exit {
+      to {
+        opacity: 0.1;
+        transform: translateY(-30px) scale(0.97);
+      }
+    }
+
+    .scroll-reveal {
+      animation: 
+        scroll-reveal-enter auto linear backwards,
+        scroll-reveal-exit auto linear forwards;
+      animation-timeline: view();
+      animation-range: entry 5% entry 35%, exit 65% exit 95%;
+    }
+  }
+}
+
+/* Textured/Rhythm grid line decorations representing architectural joints */
+.architectural-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(156, 150, 139, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(156, 150, 139, 0.03) 1px, transparent 1px);
+}
+
+/* Reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
